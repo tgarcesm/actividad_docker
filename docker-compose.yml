@@ -1,0 +1,20 @@
+services:
+
+  api:
+    build: .
+    container_name: actividad_docker
+    ports:
+      - "8000:8000"
+    volumes:
+      - db_data:/app
+    restart: always
+
+  adminer:
+    image: adminer
+    container_name: adminer
+    ports:
+      - "8080:8080"
+    restart: always
+
+volumes:
+  db_data:
